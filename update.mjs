@@ -13,7 +13,7 @@ for(const [source,url] of Object.entries(feeds)){
  }
  const check={source,attempted:now,success:previous?.success||null,state:'failed'};
  try{
-  const data=execFileSync('curl',['--silent','--show-error','--fail','--max-time','35','--max-filesize','6000000','--proto','=https',url],{encoding:'utf8',maxBuffer:6500000});
+  const data=execFileSync('curl',['--silent','--location','--max-redirs','4','--proto-redir','=https','--show-error','--fail','--max-time','35','--max-filesize','6000000','--proto','=https',url],{encoding:'utf8',maxBuffer:6500000});
   const parsed=parse(source,data);
   let count=0;
   for(const entry of parsed){
@@ -33,4 +33,5 @@ for(const [source,url] of Object.entries(feeds)){
 const result=[...items.values()].filter(x=>(x.published?Date.parse(x.published):x.first_seen)>=now-age)
  .sort((a,b)=>b.first_seen-a.first_seen||(b.published||'').localeCompare(a.published||'')).slice(0,150);
 fs.writeFileSync('notices.json',JSON.stringify({checks,items:result},null,2)+'\n');
+
 
