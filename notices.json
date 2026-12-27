@@ -1,0 +1,58 @@
+{
+  "checks": [
+    {
+      "source": "pib",
+      "attempted": 1798347521876,
+      "success": null,
+      "state": "failed"
+    },
+    {
+      "source": "nta",
+      "attempted": 1798347521876,
+      "success": 1798347521876,
+      "state": "ok"
+    }
+  ],
+  "items": [
+    {
+      "portal": "jeemain",
+      "source": "nta",
+      "url": "https://nta.ac.in/Download/Notice/Notice_20261224183448.pdf",
+      "title": "Facility to withdraw candidature with partial refund of application fee - JEE (Main) 2027-(Session 1) - reg.",
+      "published": "2026-12-24",
+      "first_seen": 1798347521876
+    },
+    {
+      "portal": "jeemain",
+      "source": "nta",
+      "url": "https://nta.ac.in/Download/Notice/Notice_20261222164757.pdf",
+      "title": "Re-opening of Correction Window for Category Correction for Eligible Candidates of Himachal Pradesh for JEE (Main) - 2027 (Session 1)",
+      "published": "2026-12-22",
+      "first_seen": 1798347521876
+    },
+    {
+      "portal": "jeemain",
+      "source": "nta",
+      "url": "https://nta.ac.in/Download/Notice/Notice_20261127125048.pdf",
+      "title": "Correction in Particulars of Online Application Form of Joint Entrance Examination(Main) - 2027 (Session 1)- Reg.",
+      "published": "2026-11-27",
+      "first_seen": 1798347521876
+    },
+    {
+      "portal": "jeemain",
+      "source": "nta",
+      "url": "https://nta.ac.in/Download/Notice/Notice_20261030202143.pdf",
+      "title": "Clarification regarding submission of a fresh Online Application Form for JEE (Main) – 2027 (Session 1)",
+      "published": "2026-10-30",
+      "first_seen": 1798347521876
+    },
+    {
+      "portal": "jeemain",
+      "source": "nta",
+      "url": "https://nta.ac.in/Download/Notice/Notice_20261028220547.pdf",
+      "title": "Advisory and Instructions regarding registration process for Joint Entrance Examination (Main) – 2027 (Session 1)",
+      "published": "2026-10-28",
+      "first_seen": 1798347521876
+    }
+  ]
+}
