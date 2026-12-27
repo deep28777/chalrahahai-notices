@@ -7,7 +7,7 @@ const checks=[],items=new Map(old.items.map(i=>[i.portal+' '+i.url,i]));
 const age=90*86400000;
 for(const [source,url] of Object.entries(feeds)){
  const previous=old.checks.find(c=>c.source===source);
- if(source==='nta'&&previous?.success&&now-previous.success<5.5*3600000&&process.env.GITHUB_EVENT_NAME==='schedule'){
+ if(source==='nta'&&previous?.success&&now-previous.success<5.5*3600000&&(process.env.GITHUB_EVENT_NAME==='schedule'||process.env.BACKUP==='true')){
   checks.push(previous);
   continue;
  }

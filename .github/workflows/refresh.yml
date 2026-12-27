@@ -3,6 +3,12 @@ on:
   schedule:
     - cron: '26,56 * * * *'
   workflow_dispatch:
+    inputs:
+      backup:
+        description: Automatic catch-up
+        type: boolean
+        default: false
+run-name: ${{ inputs.backup && 'Cloudflare catch-up' || github.workflow }}
 permissions:
   contents: write
 concurrency:
@@ -17,6 +23,8 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
       - run: node --test test.mjs
       - run: node update.mjs
+        env:
+          BACKUP: ${{ inputs.backup }}
       - name: Save only the public notice index
         run: |
           git config user.name 'chalrahahai-notices'
