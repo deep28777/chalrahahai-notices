@@ -1,0 +1,29 @@
+{
+  "rural": {
+    "attempt": 1798461665820,
+    "ok": false
+  },
+  "urban": {
+    "metrics": [
+      99.07,
+      121.03,
+      127.68
+    ],
+    "ok": true,
+    "attempt": 1798461665820,
+    "checked": 1798461665820
+  },
+  "ujjwala": {
+    "asOf": "2026-09-23",
+    "metrics": [
+      105685306
+    ],
+    "ok": true,
+    "attempt": 1798461665820,
+    "checked": 1798461665820
+  },
+  "mudra": {
+    "attempt": 1798461665820,
+    "ok": false
+  }
+}
