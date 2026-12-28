@@ -23,12 +23,27 @@
     "checked": 1798461665820
   },
   "mudra": {
-    "attempt": 1798461665820,
-    "ok": false
+    "year": "2026-2027",
+    "asOf": "2026-12-18",
+    "metrics": [
+      29801606,
+      404662.3,
+      393841.07
+    ],
+    "ok": false,
+    "attempt": 0,
+    "checked": 1798461635509
   },
   "kisan": {
-    "attempt": 1798461806072,
-    "ok": false
+    "year": "AUG-NOV 2026-27",
+    "prior": "APR-JUL 2026-27",
+    "metrics": [
+      93906354,
+      95771839
+    ],
+    "ok": false,
+    "attempt": 0,
+    "checked": 1798461778000
   },
   "clean": {
     "metrics": [
