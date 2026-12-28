@@ -15,11 +15,14 @@ function date(text) {
   return new Date(y+'-'+m+'-'+d).toISOString().slice(0,10)
 }
 const sources = [
-  ['rural','https://pmayg.dord.gov.in/',text=>{
-    const asOf=date(text.match(/Year-Wise Distribution \(As on:\s*(\d\d\/\d\d\/\d{4})/i)[1])
-    const [target,registered,sanctioned,completed]=values(text.match(/([\d,]+) MoRD TARGET [^0-9]+([\d,]+) REGISTERED Cumulative Registrations [^0-9]+([\d,]+) SANCTIONED [^0-9]+([\d,]+) COMPLETED Houses Completed/i))
-    if(completed>sanctioned || sanctioned>target)throw Error('Order')
-    return {asOf,metrics:[completed,sanctioned,target]}
+  ['kisan','https://pmkisan.gov.in/',text=>{
+    const m=text.match(/Period Wise Number of Farmers Benefited ([\d,]+) ((?:AUG-NOV|APR-JUL|DEC-MAR) \d{4}-\d{2}) ([\d,]+) ((?:AUG-NOV|APR-JUL|DEC-MAR) \d{4}-\d{2})/i)
+    return {year:m[2],prior:m[4],metrics:values([null,m[1],m[3]])}
+  }],
+  ['clean','https://sbm.gov.in/sbmgdashboard/',text=>{
+    const [all,covered,plus,model]=values(text.match(/Total Villages ([\d,]+).{0,180}?SBM Villages ([\d,]+) ODF Plus Villages (?:\+ \d+ )?\*? ?([\d,]+) ODF Plus Model (?:\+ \d+ )?([\d,]+) ODF Plus Model/i))
+    if(all<covered || covered<plus || plus<model)throw Error('Order')
+    return {metrics:[plus,model,covered]}
   }],
   ['urban','https://pmay-urban.gov.in/',text=>{
     const [sanctioned,started,completed]=values(text.match(/PMAY\(U\)\s*-\s*Progress ([\d.]+) Lakhs Houses Sanctioned ([\d.]+) Lakhs Houses Grounded ([\d.]+) Lakhs Houses Completed/i))
@@ -39,6 +42,7 @@ const sources = [
 ]
 for(const [id,url,parse] of sources){
   const old=saved[id]
+  
   if(old && now-old.attempt<(old.ok?12:4)*3600000)continue
   try{
     const html=execFileSync('curl',['-fsSL','--max-time','18','--max-redirs','3','--proto','=https','--max-filesize','8000000',url],{encoding:'utf8',maxBuffer:8500000})
