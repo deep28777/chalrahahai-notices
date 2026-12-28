@@ -27,7 +27,7 @@
       393841.07
     ],
     "ok": false,
-    "attempt": 0,
+    "attempt": 1798462168040,
     "checked": 1798461635509
   },
   "kisan": {
@@ -37,9 +37,9 @@
       93906354,
       95771839
     ],
-    "ok": false,
-    "attempt": 0,
-    "checked": 1798461778000
+    "ok": true,
+    "attempt": 1798462168040,
+    "checked": 1798462168040
   },
   "clean": {
     "metrics": [
