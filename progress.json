@@ -25,5 +25,19 @@
   "mudra": {
     "attempt": 1798461665820,
     "ok": false
+  },
+  "kisan": {
+    "attempt": 1798461806072,
+    "ok": false
+  },
+  "clean": {
+    "metrics": [
+      570376,
+      530064,
+      586944
+    ],
+    "ok": true,
+    "attempt": 1798461806072,
+    "checked": 1798461806072
   }
 }
