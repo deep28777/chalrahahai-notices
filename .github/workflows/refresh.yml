@@ -31,6 +31,7 @@ jobs:
           git config user.name 'chalrahahai-notices'
           git config user.email 'deep28777@users.noreply.github.com'
           git add -- notices.json schemes.json
+          if [ -f policy-news.json ]; then git add -- policy-news.json; fi
           git diff --cached --quiet && exit 0
           git commit -m "Refresh public notice index"
           git push origin HEAD:main

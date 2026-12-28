@@ -1,3 +1,4 @@
+import {collectNews} from './policy.mjs';
 import fs from 'node:fs';
 import {execFileSync} from 'node:child_process';
 import {feeds,parse} from './parse.mjs';
@@ -15,6 +16,9 @@ for(const [source,url] of Object.entries(feeds)){
  try{
   const data=execFileSync('curl',['--silent','--location','--max-redirs','4','--proto-redir','=https','--show-error','--fail','--max-time','35','--max-filesize','6000000','--proto','=https',url],{encoding:'utf8',maxBuffer:6500000});
   const parsed=parse(source,data);
+  if(source==='pib'){
+    try{collectNews(data,now)}catch{console.warn('::warning::Scheme news refresh failed')}
+  }
   let count=0;
   for(const entry of parsed){
     if(entry.published && (!Number.isFinite(Date.parse(entry.published))||Date.parse(entry.published)<now-age||Date.parse(entry.published)>now+86400000))continue;
