@@ -2,14 +2,14 @@
   "checks": [
     {
       "source": "pib",
-      "attempted": 1798469167360,
-      "success": 1798469167360,
+      "attempted": 1798471549405,
+      "success": 1798471549405,
       "state": "ok"
     },
     {
       "source": "nta",
-      "attempted": 1798450765485,
-      "success": 1798450765485,
+      "attempted": 1798471549405,
+      "success": 1798471549405,
       "state": "ok"
     }
   ],
