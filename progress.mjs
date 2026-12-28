@@ -1,0 +1,55 @@
+import fs from 'node:fs'
+import {execFileSync} from 'node:child_process'
+
+const file = 'progress.json'
+const saved = fs.existsSync(file) ? JSON.parse(fs.readFileSync(file,'utf8')) : {}
+const now = Date.now()
+function values(match) {
+  if (!match) throw Error('Missing labels')
+  const numbers = match.slice(1).map(x=>Number(x.replaceAll(',','')))
+  if (!numbers.every(x=>Number.isFinite(x)&&x>0&&x<1e10)) throw Error('Invalid count')
+  return numbers
+}
+function date(text) {
+  const [d,m,y]=text.split('/')
+  return new Date(y+'-'+m+'-'+d).toISOString().slice(0,10)
+}
+const sources = [
+  ['rural','https://pmayg.dord.gov.in/',text=>{
+    const asOf=date(text.match(/Year-Wise Distribution \(As on:\s*(\d\d\/\d\d\/\d{4})/i)[1])
+    const [target,registered,sanctioned,completed]=values(text.match(/([\d,]+) MoRD TARGET [^0-9]+([\d,]+) REGISTERED Cumulative Registrations [^0-9]+([\d,]+) SANCTIONED [^0-9]+([\d,]+) COMPLETED Houses Completed/i))
+    if(completed>sanctioned || sanctioned>target)throw Error('Order')
+    return {asOf,metrics:[completed,sanctioned,target]}
+  }],
+  ['urban','https://pmay-urban.gov.in/',text=>{
+    const [sanctioned,started,completed]=values(text.match(/PMAY\(U\)\s*-\s*Progress ([\d.]+) Lakhs Houses Sanctioned ([\d.]+) Lakhs Houses Grounded ([\d.]+) Lakhs Houses Completed/i))
+    if(completed>started||started>sanctioned)throw Error('Order')
+    return {metrics:[completed,started,sanctioned]}
+  }],
+  ['ujjwala','https://www.pmuy.gov.in/',text=>{
+    const match=text.match(/Total Connections Released under Pradhan Mantri Ujjwala Yojana \*as on (\d{1,2} [A-Za-z]+ \d{4}) ([\d,]+) /i)
+    return {asOf:new Date(match[1]+' UTC').toISOString().slice(0,10),metrics:values(match.slice(1))}
+  }],
+  ['mudra','https://www.mudra.org.in/',text=>{
+    const match=text.match(/Financial Year\s*:\s*(\d{4}-\d{4}).{0,100}?No. of PMMY Loans Sanctioned\s*-\s*([\d,]+).{0,120}?Amount Sanctioned[^0-9]+([\d,.]+) Crore.{0,100}?Amount Disbursed[^0-9]+([\d,.]+) Crore.{0,160}?Last Updated on:\s*(\d\d\/\d\d\/\d{4})/i)
+    const metrics=values(match.slice(1,5))
+    if(metrics[2]>metrics[1])throw Error('Order')
+    return {year:match[1],asOf:date(match[5]),metrics}
+  }]
+]
+for(const [id,url,parse] of sources){
+  const old=saved[id]
+  if(old && now-old.attempt<(old.ok?12:4)*3600000)continue
+  try{
+    const html=execFileSync('curl',['-fsSL','--max-time','18','--max-redirs','3','--proto','=https','--max-filesize','8000000',url],{encoding:'utf8',maxBuffer:8500000})
+    const text=html.replace(/<!--[\s\S]*?-->|<(script|style)[^>]*>[\s\S]*?<\/\1>/gi,' ').replace(/<[^>]*>/g,' ').replace(/&nbsp;|&#160;/gi,' ').replace(/\s+/g,' ')
+    const data=parse(text)
+    if(data.asOf && (Date.parse(data.asOf)>now+86400000 || data.asOf<old?.asOf))throw Error('Date')
+    saved[id]={...data,ok:true,attempt:now,checked:now}
+    console.log(id,'validated',data)
+  }catch(error){
+    saved[id]={...old,attempt:now,ok:false}
+    console.warn('::warning::'+id+' unavailable or changed. Preserving last verified report.')
+  }
+}
+fs.writeFileSync(file,JSON.stringify(saved,null,2)+'\n')

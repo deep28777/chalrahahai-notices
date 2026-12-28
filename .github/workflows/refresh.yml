@@ -18,7 +18,7 @@ jobs:
   refresh:
     if: github.repository == 'deep28777/chalrahahai-notices' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 4
+    timeout-minutes: 6
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
       - run: node --test test.mjs
@@ -26,11 +26,12 @@ jobs:
         env:
           BACKUP: ${{ inputs.backup }}
       - run: node schemes.mjs
+      - run: node progress.mjs
       - name: Save public notices and scheme figures
         run: |
           git config user.name 'chalrahahai-notices'
           git config user.email 'deep28777@users.noreply.github.com'
-          git add -- notices.json schemes.json
+          git add -- notices.json schemes.json progress.json
           if [ -f policy-news.json ]; then git add -- policy-news.json; fi
           git diff --cached --quiet && exit 0
           git commit -m "Refresh public notice index"
