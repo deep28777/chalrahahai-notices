@@ -15,7 +15,7 @@ function date(text) {
   return new Date(y+'-'+m+'-'+d).toISOString().slice(0,10)
 }
 const sources = [
-  ['kisan','https://pmkisan.gov.in/',text=>{
+  ['kisan','https://www.pmkisan.gov.in/',text=>{
     const m=text.match(/Period Wise Number of Farmers Benefited ([\d,]+) ((?:AUG-NOV|APR-JUL|DEC-MAR) \d{4}-\d{2}) ([\d,]+) ((?:AUG-NOV|APR-JUL|DEC-MAR) \d{4}-\d{2})/i)
     return {year:m[2],prior:m[4],metrics:values([null,m[1],m[3]])}
   }],
@@ -33,7 +33,7 @@ const sources = [
     const match=text.match(/Total Connections Released under Pradhan Mantri Ujjwala Yojana \*as on (\d{1,2} [A-Za-z]+ \d{4}) ([\d,]+) /i)
     return {asOf:new Date(match[1]+' UTC').toISOString().slice(0,10),metrics:values(match.slice(1))}
   }],
-  ['mudra','https://www.mudra.org.in/',text=>{
+  ['mudra','https://mudra.org.in/',text=>{
     const match=text.match(/Financial Year\s*:\s*(\d{4}-\d{4}).{0,100}?No. of PMMY Loans Sanctioned\s*-\s*([\d,]+).{0,120}?Amount Sanctioned[^0-9]+([\d,.]+) Crore.{0,100}?Amount Disbursed[^0-9]+([\d,.]+) Crore.{0,160}?Last Updated on:\s*(\d\d\/\d\d\/\d{4})/i)
     const metrics=values(match.slice(1,5))
     if(metrics[2]>metrics[1])throw Error('Order')
@@ -45,7 +45,7 @@ for(const [id,url,parse] of sources){
   if(windows!==['mudra','kisan'].includes(id))continue
   const old=saved[id]
   
-  if(old && !process.env.INITIAL_CHECK && now-old.attempt<(old.ok?12:4)*3600000)continue
+  if(old && now-old.attempt<(old.ok?12:4)*3600000)continue
   try{
     const html=execFileSync('curl',['-fsSL','--max-time','18','--max-redirs','3','--proto','=https','--max-filesize','8000000',url],{encoding:'utf8',maxBuffer:8500000})
     const text=html.replace(/<!--[\s\S]*?-->|<(script|style)[^>]*>[\s\S]*?<\/\1>/gi,' ').replace(/<[^>]*>/g,' ').replace(/&nbsp;|&#160;/gi,' ').replace(/\s+/g,' ')
