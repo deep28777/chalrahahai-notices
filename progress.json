@@ -27,9 +27,9 @@
       393841.07
     ],
     "ok": false,
-    "attempt": 1798523536512,
+    "attempt": 1798523586888,
     "checked": 1798461635509,
-    "runner": "linux"
+    "runner": "win32"
   },
   "kisan": {
     "year": "AUG-NOV 2026-27",
@@ -53,8 +53,8 @@
     "checked": 1798506949807
   },
   "housing": {
-    "runner": "linux",
-    "attempt": 1798523536512,
+    "runner": "win32",
+    "attempt": 1798523586888,
     "ok": false
   }
 }
