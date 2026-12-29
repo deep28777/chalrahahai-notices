@@ -32,7 +32,7 @@ jobs:
       - id: due
         shell: bash
         run: |
-          node -e "const data=require('./progress.json');console.log('due='+['kisan','mudra'].some(id=>!data[id]||Date.now()-data[id].attempt>=(data[id].ok?12:4)*3600000))" >> "$GITHUB_OUTPUT"
+          node -e "const data=require('./progress.json');console.log('due='+['kisan','mudra','housing'].some(id=>!data[id]||!data[id].ok||Date.now()-data[id].attempt>=(data[id].ok?12:4)*3600000))" >> "$GITHUB_OUTPUT"
       - name: Save public notices and scheme figures
         run: |
           git config user.name 'chalrahahai-notices'
@@ -61,4 +61,20 @@ jobs:
           git add -- progress.json
           git diff --cached --quiet && exit 0
           git commit -m "Check PM-KISAN and MUDRA reports"
+          git push origin HEAD:main
+  alternate:
+    needs: finance
+    runs-on: macos-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: main
+      - run: node progress.mjs
+      - run: |
+          git config user.name 'chalrahahai-notices'
+          git config user.email 'deep28777@users.noreply.github.com'
+          git add -- progress.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Check alternate dashboard availability"
           git push origin HEAD:main
