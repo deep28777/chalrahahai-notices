@@ -33,26 +33,14 @@ const sources = [
     const match=text.match(/Total Connections Released under Pradhan Mantri Ujjwala Yojana \*as on (\d{1,2} [A-Za-z]+ \d{4}) ([\d,]+) /i)
     return {asOf:new Date(match[1]+' UTC').toISOString().slice(0,10),metrics:values(match.slice(1))}
   }],
-  ['housing','https://dashboard.dord.gov.in/dashboardnew/pmayg.aspx',text=>{
-    const m=text.match(/Physical Progress as on (\d\d\/\d\d\/\d{4}).{0,140}Financial Year : All Year State Name : All State.{0,180}?1 Target ([\d,]+) .{0,200}?4 House Sanctioned ([\d,]+) .{0,65}?5 House Completed ([\d,]+) /i)
-    const [target,sanctioned,done]=values(m.slice(1))
-    if(done>sanctioned||sanctioned>target||target>49500000||done<32683722||!Number.isInteger(done))throw Error('Order')
-    return {asOf:date(m[1]),metrics:[done,sanctioned,target]}
-  }],
-  ['mudra','https://www.mudra.org.in/',text=>{
-    const match=text.match(/Financial Year\s*:\s*(\d{4}-\d{4}).{0,100}?No. of PMMY Loans Sanctioned\s*-\s*([\d,]+).{0,120}?Amount Sanctioned[^0-9]+([\d,.]+) Crore.{0,100}?Amount Disbursed[^0-9]+([\d,.]+) Crore.{0,160}?Last Updated on:\s*(\d\d\/\d\d\/\d{4})/i)
-    const metrics=values(match.slice(1,5))
-    if(metrics[2]>metrics[1])throw Error('Order')
-    return {year:match[1],asOf:date(match[5]),metrics}
-  }]
+
 ]
 for(const [id,url,parse] of sources){
   const windows = process.platform==='win32'
-  if(process.platform==='darwin' && !['mudra','housing'].includes(id))continue
-  if(id==='kisan'?!windows:windows && !['mudra','housing'].includes(id))continue
+  if(windows!==(id==='kisan'))continue
   const old=saved[id]
   
-  if(old && now-old.attempt<(old.ok?12:4)*3600000 && (old.ok||!['mudra','housing'].includes(id)||old.runner===process.platform))continue
+  if(old && now-old.attempt<(old.ok?12:4)*3600000)continue
   try{
     const html=execFileSync('curl',['-fsSL','--max-time','18','--max-redirs','3','--proto','=https','--max-filesize','8000000',url],{encoding:'utf8',maxBuffer:8500000})
     const text=html.replace(/<!--[\s\S]*?-->|<(script|style)[^>]*>[\s\S]*?<\/\1>/gi,' ').replace(/<[^>]*>/g,' ').replace(/&nbsp;|&#160;/gi,' ').replace(/\s+/g,' ')
@@ -61,8 +49,39 @@ for(const [id,url,parse] of sources){
     saved[id]={...data,ok:true,attempt:now,checked:now}
     console.log(id,'validated',data)
   }catch(error){
-    saved[id]={...old,runner:process.platform,attempt:now,ok:false}
+    saved[id]={...old,attempt:now,ok:false}
     console.warn('::warning::'+id+' unavailable or changed. Preserving last verified report.')
+  }
+}
+// The public Worker reads only two ministry dashboards and returns normalized counts.
+if(process.platform==='linux'){
+  const due=['mudra','housing'].filter(id=>!saved[id]?.checked||now-saved[id].attempt>=(saved[id].ok?12:4)*3600000||saved[id].runner)
+  let reports
+  if(due.length){
+    try{
+      const response=await fetch('https://chalrahahai-dashboards.deepanshujaiswal48.workers.dev/figures',{signal:AbortSignal.timeout(25000)})
+      if(response.ok)reports=await response.json()
+    }catch{console.warn('Dashboard service unreachable')}
+  }
+  for(const id of due){
+    const old=saved[id]
+    try{
+      const {metrics,year,asOf,checked}=reports[id]
+      if(!Number.isSafeInteger(checked)||checked<now-4*3600000||checked>now+60000||checked<old?.checked||
+        !/^\d{4}-\d\d-\d\d$/.test(asOf)||new Date(asOf).toISOString().slice(0,10)!==asOf||
+        Date.parse(asOf)>now+86400000||asOf<old?.asOf)throw Error('Date')
+      if(!Array.isArray(metrics)||metrics.length!==3||!metrics.every(n=>Number.isFinite(n)&&n>0&&n<1e10))throw Error('Numbers')
+      const [a,b,c]=metrics
+      const fy=Number(asOf.slice(0,4))-(Number(asOf.slice(5,7))<4?1:0)
+      if(id==='housing'?(!metrics.every(Number.isSafeInteger)||a>b||b>c||c>49500000||a<32683722)
+        :(!Number.isSafeInteger(a)||c>b||year!==fy+'-'+(fy+1)))throw Error('Scope')
+      saved[id]={year,asOf,metrics,checked,ok:true,attempt:now}
+      console.log(id,'validated',asOf,metrics)
+    }catch{
+      if(old?.checked)saved[id]={...old,attempt:now,ok:false}
+      else delete saved[id]
+      console.warn('::warning::'+id+' unavailable or changed. Preserving last verified report.')
+    }
   }
 }
 fs.writeFileSync(file,JSON.stringify(saved,null,2)+'\n')
