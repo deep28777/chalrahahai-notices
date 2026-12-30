@@ -2,18 +2,26 @@
   "checks": [
     {
       "source": "pib",
-      "attempted": 1798660246368,
-      "success": 1798660246368,
+      "attempted": 1798662646581,
+      "success": 1798662646581,
       "state": "ok"
     },
     {
       "source": "nta",
-      "attempted": 1798642548249,
-      "success": 1798642548249,
+      "attempted": 1798662646581,
+      "success": 1798662646581,
       "state": "ok"
     }
   ],
   "items": [
+    {
+      "portal": "jeemain",
+      "source": "nta",
+      "url": "https://nta.ac.in/Download/Notice/Notice_20261230203620.pdf",
+      "title": "Advance Intimation of Examination City allotted to the Applicants of the Joint Entrance Examination (Main) 2027 - (Session 1) examination - reg.",
+      "published": "2026-12-30",
+      "first_seen": 1798662646581
+    },
     {
       "portal": "jeemain",
       "source": "nta",
