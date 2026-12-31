@@ -1,307 +1,307 @@
 {
   "bank": {
-    "date": "2026-12-16",
+    "date": "2026-12-23",
     "rows": [
       {
         "name": "Andaman And Nicobar Islands",
-        "rural": 48229,
-        "urban": 18716,
-        "total": 66945,
-        "balance": 59.38,
-        "cards": 41006
+        "rural": 48264,
+        "urban": 18734,
+        "total": 66998,
+        "balance": 58.56,
+        "cards": 41111
       },
       {
         "name": "Andhra Pradesh",
-        "rural": 12764359,
-        "urban": 4782210,
-        "total": 17546569,
-        "balance": 6957.46,
-        "cards": 11508831
+        "rural": 12766998,
+        "urban": 4785739,
+        "total": 17552737,
+        "balance": 6916.73,
+        "cards": 11519690
       },
       {
         "name": "Arunachal Pradesh",
-        "rural": 459203,
-        "urban": 12289,
-        "total": 471492,
-        "balance": 264.32,
-        "cards": 318036
+        "rural": 458924,
+        "urban": 12355,
+        "total": 471279,
+        "balance": 259.98,
+        "cards": 317830
       },
       {
         "name": "Assam",
-        "rural": 23087964,
-        "urban": 2759261,
-        "total": 25847225,
-        "balance": 7951.52,
-        "cards": 16697499
+        "rural": 23093747,
+        "urban": 2764269,
+        "total": 25858016,
+        "balance": 8110.79,
+        "cards": 16711368
       },
       {
         "name": "Bihar",
-        "rural": 61756289,
-        "urban": 9253201,
-        "total": 71009490,
-        "balance": 32356.45,
-        "cards": 51101718
+        "rural": 61794062,
+        "urban": 9270505,
+        "total": 71064567,
+        "balance": 32222.92,
+        "cards": 51130974
       },
       {
         "name": "Chandigarh",
-        "rural": 51280,
-        "urban": 295676,
-        "total": 346956,
-        "balance": 227.14,
-        "cards": 233082
+        "rural": 51282,
+        "urban": 295740,
+        "total": 347022,
+        "balance": 225.25,
+        "cards": 233118
       },
       {
         "name": "Chhattisgarh",
-        "rural": 15621843,
-        "urban": 3365221,
-        "total": 18987064,
-        "balance": 8912.87,
-        "cards": 11722160
+        "rural": 15623196,
+        "urban": 3367981,
+        "total": 18991177,
+        "balance": 8834.52,
+        "cards": 11728544
       },
       {
         "name": "Delhi",
-        "rural": 667836,
-        "urban": 6538800,
-        "total": 7206636,
-        "balance": 4180.05,
-        "cards": 5685736
+        "rural": 668169,
+        "urban": 6541642,
+        "total": 7209811,
+        "balance": 4144.83,
+        "cards": 5689795
       },
       {
         "name": "Goa",
-        "rural": 209324,
-        "urban": 36994,
-        "total": 246318,
-        "balance": 269.47,
-        "cards": 177777
+        "rural": 209689,
+        "urban": 37079,
+        "total": 246768,
+        "balance": 267.99,
+        "cards": 178723
       },
       {
         "name": "Gujarat",
-        "rural": 13772762,
-        "urban": 6532147,
-        "total": 20304909,
-        "balance": 13284.92,
-        "cards": 15568506
+        "rural": 13774842,
+        "urban": 6538930,
+        "total": 20313772,
+        "balance": 13061.48,
+        "cards": 15579442
       },
       {
         "name": "Haryana",
-        "rural": 6556039,
-        "urban": 4861327,
-        "total": 11417366,
-        "balance": 8703.78,
-        "cards": 7963535
+        "rural": 6558189,
+        "urban": 4866879,
+        "total": 11425068,
+        "balance": 8562.15,
+        "cards": 7969881
       },
       {
         "name": "Himachal Pradesh",
-        "rural": 1865348,
-        "urban": 135264,
-        "total": 2000612,
-        "balance": 1568.91,
-        "cards": 1298081
+        "rural": 1865980,
+        "urban": 135437,
+        "total": 2001417,
+        "balance": 1541.58,
+        "cards": 1300116
       },
       {
         "name": "Jammu And Kashmir",
-        "rural": 2096743,
-        "urban": 426282,
-        "total": 2523025,
-        "balance": 1987.74,
-        "cards": 1674746
+        "rural": 2083118,
+        "urban": 424449,
+        "total": 2507567,
+        "balance": 1973.49,
+        "cards": 1676076
       },
       {
         "name": "Jharkhand",
-        "rural": 18814917,
-        "urban": 2094756,
-        "total": 20909673,
-        "balance": 13046.45,
-        "cards": 14307573
+        "rural": 18822147,
+        "urban": 2097256,
+        "total": 20919403,
+        "balance": 12997.07,
+        "cards": 14316112
       },
       {
         "name": "Karnataka",
-        "rural": 15577886,
-        "urban": 6929407,
-        "total": 22507293,
-        "balance": 15236.77,
-        "cards": 14143994
+        "rural": 15596294,
+        "urban": 6944613,
+        "total": 22540907,
+        "balance": 15149.68,
+        "cards": 14203384
       },
       {
         "name": "Kerala",
-        "rural": 5910260,
-        "urban": 2002044,
-        "total": 7912304,
-        "balance": 4381.41,
-        "cards": 4371806
+        "rural": 5915498,
+        "urban": 2008910,
+        "total": 7924408,
+        "balance": 4384.81,
+        "cards": 4388399
       },
       {
         "name": "Ladakh",
-        "rural": 18818,
-        "urban": 4162,
-        "total": 22980,
-        "balance": 27.95,
-        "cards": 13112
+        "rural": 18822,
+        "urban": 4160,
+        "total": 22982,
+        "balance": 27.72,
+        "cards": 13090
       },
       {
         "name": "Lakshadweep",
-        "rural": 9238,
+        "rural": 9240,
         "urban": 1868,
-        "total": 11106,
-        "balance": 20.9,
+        "total": 11108,
+        "balance": 20.44,
         "cards": 7504
       },
       {
         "name": "Madhya Pradesh",
-        "rural": 37439834,
-        "urban": 10674542,
-        "total": 48114376,
-        "balance": 20716.04,
-        "cards": 35969460
+        "rural": 37453208,
+        "urban": 10683546,
+        "total": 48136754,
+        "balance": 20517.03,
+        "cards": 35991487
       },
       {
         "name": "Maharashtra",
-        "rural": 27176428,
-        "urban": 11935532,
-        "total": 39111960,
-        "balance": 22926.56,
-        "cards": 27710555
+        "rural": 27185898,
+        "urban": 11957876,
+        "total": 39143774,
+        "balance": 22657.12,
+        "cards": 27758330
       },
       {
         "name": "Manipur",
-        "rural": 839736,
-        "urban": 258004,
-        "total": 1097740,
-        "balance": 318.85,
-        "cards": 737247
+        "rural": 839785,
+        "urban": 258122,
+        "total": 1097907,
+        "balance": 316.34,
+        "cards": 737713
       },
       {
         "name": "Meghalaya",
-        "rural": 874185,
-        "urban": 67006,
-        "total": 941191,
-        "balance": 547.59,
-        "cards": 590886
+        "rural": 874280,
+        "urban": 67344,
+        "total": 941624,
+        "balance": 563.68,
+        "cards": 591872
       },
       {
         "name": "Mizoram",
-        "rural": 273940,
-        "urban": 185974,
-        "total": 459914,
-        "balance": 259.5,
-        "cards": 235733
+        "rural": 273967,
+        "urban": 186240,
+        "total": 460207,
+        "balance": 260.5,
+        "cards": 236491
       },
       {
         "name": "Nagaland",
-        "rural": 311056,
-        "urban": 99922,
-        "total": 410978,
-        "balance": 158.81,
-        "cards": 310546
+        "rural": 310802,
+        "urban": 99991,
+        "total": 410793,
+        "balance": 155.23,
+        "cards": 312584
       },
       {
         "name": "Odisha",
-        "rural": 21594818,
-        "urban": 2928858,
-        "total": 24523676,
-        "balance": 13652.14,
-        "cards": 18235068
+        "rural": 21615050,
+        "urban": 2937010,
+        "total": 24552060,
+        "balance": 13575.83,
+        "cards": 18257574
       },
       {
         "name": "Puducherry",
-        "rural": 170598,
-        "urban": 136080,
-        "total": 306678,
-        "balance": 165.99,
-        "cards": 203133
+        "rural": 171042,
+        "urban": 136647,
+        "total": 307689,
+        "balance": 162.61,
+        "cards": 203798
       },
       {
         "name": "Punjab",
-        "rural": 6375426,
-        "urban": 3826426,
-        "total": 10201852,
-        "balance": 5907.45,
-        "cards": 7527985
+        "rural": 6378004,
+        "urban": 3830188,
+        "total": 10208192,
+        "balance": 5825.15,
+        "cards": 7536100
       },
       {
         "name": "Rajasthan",
-        "rural": 29812167,
-        "urban": 9263334,
-        "total": 39075501,
-        "balance": 25195.14,
-        "cards": 29387764
+        "rural": 29814400,
+        "urban": 9270983,
+        "total": 39085383,
+        "balance": 25402.9,
+        "cards": 29403979
       },
       {
         "name": "Sikkim",
-        "rural": 76548,
-        "urban": 36690,
-        "total": 113238,
-        "balance": 63.09,
-        "cards": 77220
+        "rural": 76828,
+        "urban": 36761,
+        "total": 113589,
+        "balance": 62.57,
+        "cards": 77685
       },
       {
         "name": "Tamil Nadu",
-        "rural": 12337178,
-        "urban": 7527489,
-        "total": 19864667,
-        "balance": 8548.38,
-        "cards": 14650729
+        "rural": 12354254,
+        "urban": 7548274,
+        "total": 19902528,
+        "balance": 8483.45,
+        "cards": 14695723
       },
       {
         "name": "Telangana",
-        "rural": 9855281,
-        "urban": 3803989,
-        "total": 13659270,
-        "balance": 6143.24,
-        "cards": 9458442
+        "rural": 9857376,
+        "urban": 3810150,
+        "total": 13667526,
+        "balance": 6146.59,
+        "cards": 9473906
       },
       {
         "name": "The Dadra And Nagar Haveli And Daman And Diu",
-        "rural": 237082,
-        "urban": 12999,
-        "total": 250081,
-        "balance": 213.47,
-        "cards": 182514
+        "rural": 237126,
+        "urban": 12994,
+        "total": 250120,
+        "balance": 211.85,
+        "cards": 182496
       },
       {
         "name": "Tripura",
-        "rural": 1051968,
-        "urban": 134031,
-        "total": 1185999,
-        "balance": 749.05,
-        "cards": 665991
+        "rural": 1052610,
+        "urban": 134276,
+        "total": 1186886,
+        "balance": 742.28,
+        "cards": 669179
       },
       {
         "name": "Uttar Pradesh",
-        "rural": 84849347,
-        "urban": 22885349,
-        "total": 107734696,
-        "balance": 70527.75,
-        "cards": 75382913
+        "rural": 85072604,
+        "urban": 22942164,
+        "total": 108014768,
+        "balance": 70701.15,
+        "cards": 75666353
       },
       {
         "name": "Uttarakhand",
-        "rural": 3006440,
-        "urban": 1199894,
-        "total": 4206334,
-        "balance": 3215.74,
-        "cards": 2892980
+        "rural": 3009199,
+        "urban": 1201543,
+        "total": 4210742,
+        "balance": 3191.55,
+        "cards": 2895886
       },
       {
         "name": "West Bengal",
-        "rural": 48542376,
-        "urban": 9540883,
-        "total": 58083259,
-        "balance": 29583.11,
-        "cards": 38874449
+        "rural": 48593918,
+        "urban": 9557195,
+        "total": 58151113,
+        "balance": 29556.01,
+        "cards": 38934621
       }
     ],
-    "total": 598679373,
-    "checked": 1798683051991,
-    "attempt": 1798683051991,
+    "total": 599316662,
+    "checked": 1798728344526,
+    "attempt": 1798728344526,
     "ok": true
   },
   "mp": {
     "applications": 13135985,
     "objections": 218858,
     "eligible": 12505329,
-    "checked": 1798683051991,
-    "attempt": 1798683051991,
+    "checked": 1798728344526,
+    "attempt": 1798728344526,
     "ok": true
   }
 }
