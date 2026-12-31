@@ -2,18 +2,34 @@
   "checks": [
     {
       "source": "pib",
-      "attempted": 1798723548189,
+      "attempted": 1798725943344,
       "success": 1798723548189,
-      "state": "ok"
+      "state": "failed"
     },
     {
       "source": "nta",
-      "attempted": 1798704047994,
-      "success": 1798704047994,
+      "attempted": 1798725943344,
+      "success": 1798725943344,
       "state": "ok"
     }
   ],
   "items": [
+    {
+      "portal": "jeemain",
+      "source": "nta",
+      "url": "https://nta.ac.in/Download/Notice/Notice_20261231171806.pdf",
+      "title": "Schedule of Joint Entrance Examination (Main) 2027 - (Session 1)-reg.",
+      "published": "2026-12-31",
+      "first_seen": 1798725943344
+    },
+    {
+      "portal": "jeemain",
+      "source": "nta",
+      "url": "https://nta.ac.in/Download/Notice/Notice_20261231162503.pdf",
+      "title": "Seeking Scribe details for availing the facility of Scribe by PwD/PwBD candidates in Joint Entrance Examination (Main) - 2027 (Session 1) examination -reg.",
+      "published": "2026-12-31",
+      "first_seen": 1798725943344
+    },
     {
       "portal": "jeemain",
       "source": "nta",
