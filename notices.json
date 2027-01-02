@@ -2,18 +2,26 @@
   "checks": [
     {
       "source": "pib",
-      "attempted": 1798888843073,
-      "success": 1798888843073,
+      "attempted": 1798891265048,
+      "success": 1798891265048,
       "state": "ok"
     },
     {
       "source": "nta",
-      "attempted": 1798870844291,
-      "success": 1798870844291,
+      "attempted": 1798891265048,
+      "success": 1798891265048,
       "state": "ok"
     }
   ],
   "items": [
+    {
+      "portal": "jeemain",
+      "source": "nta",
+      "url": "https://nta.ac.in/Download/Notice/Notice_20270102133534.pdf",
+      "title": "Opportunity for candidates not allotted their first or second preferred Examination City to select another Examination City – Joint Entrance Examination (Main) – 2027 (Session 1) – reg.",
+      "published": "2027-01-02",
+      "first_seen": 1798891265048
+    },
     {
       "portal": "jeemain",
       "source": "nta",
